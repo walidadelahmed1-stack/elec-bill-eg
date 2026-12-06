@@ -23,6 +23,6 @@ window.APP_CONFIG = {
 
   /* وحدات إعلانات AdMob */
   adUnits: {
-    banner: ''
+    banner: 'ca-app-pub-5782293160806349/4130795509'
   }
 };
