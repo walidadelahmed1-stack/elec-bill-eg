@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>احسب فاتورة الكهرباء</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="hdr">
+    <button id="backBtn" class="hidden" aria-label="رجوع">&#8250;</button>
+    <div class="brand">
+      <span id="appName">احسب فاتورة الكهرباء</span>
+      <small id="tariffLine">تعريفة أغسطس 2026</small>
+    </div>
+  </header>
+
+  <main id="views">
+
+    <section data-view="home" class="view active">
+      <button class="tile tile-main" data-go="calc">
+        <span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H10L9 22l8.5-11.5H12L13 2z" fill="currentColor" stroke="none"/></svg></span>
+        <span class="tile-txt"><b>احسب فاتورتك</b><i>اكتب عدد الكيلووات</i></span>
+      </button>
+      <div class="grid">
+        <button class="tile" data-go="devices">
+          <span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg></span>
+          <span class="tile-txt"><b>استهلاك الأجهزة</b><i>كل جهاز بيكلفك كام</i></span>
+        </button>
+        <button class="tile" data-go="compare">
+          <span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></svg></span>
+          <span class="tile-txt"><b>مقارنة الشهور</b><i>الشهر ده عن اللي فات</i></span>
+        </button>
+        <button class="tile" data-go="tips">
+          <span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4.9 1 .9 1.6h5.2c0-.6.3-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg></span>
+          <span class="tile-txt"><b>نصائح التوفير</b><i>وفّر في الفاتورة</i></span>
+        </button>
+        <button class="tile" data-go="tariff">
+          <span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="tile-txt"><b>أسعار الشرائح</b><i>التعريفة الرسمية</i></span>
+        </button>
+      </div>
+    </section>
+
+    <section data-view="calc" class="view">
+      <div class="card">
+        <label class="lbl" for="kwh">استهلاك الشهر بالكيلووات/ساعة</label>
+        <div class="inputRow">
+          <button class="step" data-step="-10">−</button>
+          <input id="kwh" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+          <button class="step" data-step="10">+</button>
+        </div>
+        <div class="chips">
+          <button class="chip" data-set="100">100</button>
+          <button class="chip" data-set="200">200</button>
+          <button class="chip" data-set="350">350</button>
+          <button class="chip" data-set="500">500</button>
+          <button class="chip" data-set="1000">1000</button>
+        </div>
+      </div>
+      <div id="calcResult" class="result empty">اكتب الاستهلاك وهتلاقي الفاتورة هنا</div>
+      <div id="calcWarn" class="warn hidden"></div>
+      <div id="calcBreak" class="card hidden"></div>
+    </section>
+
+    <section data-view="devices" class="view">
+      <div class="card">
+        <p class="hint">حدد كل جهاز وعدد الساعات في اليوم، والتطبيق يحسب استهلاكه الشهري وقيمته في الفاتورة.</p>
+        <div id="deviceList"></div>
+        <button id="addDevice" class="ghost">+ ضيف جهاز تاني</button>
+      </div>
+      <div id="devTotal" class="result">الاستهلاك الشهري: 0 ك.و.س</div>
+      <div id="devBreak" class="card hidden"></div>
+      <button id="devToCalc" class="primary">استخدم الرقم في الحاسبة</button>
+    </section>
+
+    <section data-view="compare" class="view">
+      <div class="card">
+        <label class="lbl" for="mNow">استهلاك الشهر الحالي</label>
+        <input id="mNow" class="num" type="number" inputmode="numeric" placeholder="0">
+        <label class="lbl" for="mPrev">استهلاك الشهر اللي فات</label>
+        <input id="mPrev" class="num" type="number" inputmode="numeric" placeholder="0">
+      </div>
+      <div id="cmpResult" class="result empty">اكتب الرقمين للمقارنة</div>
+      <div class="card">
+        <p class="hint">سجّل الشهر الحالي عشان تقارن بيه الشهر الجاي.</p>
+        <div class="row">
+          <input id="saveLabel" class="num grow" type="text" placeholder="اسم الشهر (مثال: نوفمبر)">
+          <button id="saveMonth" class="primary small">سجّل</button>
+        </div>
+        <div id="savedMonths" class="saved"></div>
+      </div>
+    </section>
+
+    <section data-view="tips" class="view">
+      <div class="card tips">
+        <ul id="tipsList"></ul>
+      </div>
+    </section>
+
+    <section data-view="tariff" class="view">
+      <div class="card">
+        <p class="hint" id="tariffNote"></p>
+        <table class="tariff" id="tariffTable"></table>
+        <p class="hint">مقابل خدمة العملاء بيتضاف على الفاتورة حسب الشريحة اللي وصلت لها.</p>
+        <table class="tariff" id="csTable"></table>
+        <p class="tiny" id="tariffSrc"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="adSlot"></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
